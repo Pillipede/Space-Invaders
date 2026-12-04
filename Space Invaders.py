@@ -33,10 +33,10 @@ while running:
     p1.draw(screen)
 
     keys = pygame.key.get_pressed()
-    if keys[pygame.K_a]:
-        p1.x -= 10
-    if keys[pygame.K_d]:
-        p1.x += 10
+    if keys[pygame.K_a] and p1.x > 30:
+            p1.x -= 10
+    if keys[pygame.K_d] and p1.x + p1.width < 1250:
+            p1.x += 10
 
 
     # flip() the display to put your work on screen
