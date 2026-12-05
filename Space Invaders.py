@@ -27,7 +27,7 @@ class playerbullet():
         #self.(screen) #this could be used later for sound effects
 
     def draw(self, screen):
-        pygame.draw.rect(screen, (0, 0, 255), (self.x, self.y, self.width, self.height))
+        pygame.draw.rect(screen, (0, 0, 255), (self.x-(self.width/2), self.y, self.width, self.height))
         self.y-=self.vel
         
     
@@ -40,7 +40,7 @@ while running:
         if event.type == pygame.QUIT:
             running = False
         if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE: #putting the space input as a KEYDOWN event instead of a get_pressed allows it to execute only once per press
-            p1_bullets.append(playerbullet(p1.x, p1.y, 10, 2, 5))
+            p1_bullets.append(playerbullet((p1.x +(p1.width/2)), p1.y, 10, 5, 15))
             
     screen.fill("black")
 
