@@ -6,6 +6,8 @@ screen = pygame.display.set_mode((1280, 720))
 clock = pygame.time.Clock()
 running = True
 
+p1_bullets=[]
+
 class player():
     def __init__(self, x, y, width):
         self.x=x
@@ -15,20 +17,35 @@ class player():
     def draw(self, screen):
         pygame.draw.rect(screen, (0, 255, 0), (self.x, self.y, self.width, self.width))
 
+class playerbullet():
+    def __init__(self, x, y, vel, width, height):
+        self.x=x
+        self.y=y
+        self.vel=vel
+        self.width=width
+        self.height=height
+        #self.(screen) #this could be used later for sound effects
 
-p1 = player (10, 660, 40)    
+    def draw(self, screen):
+        pygame.draw.rect(screen, (0, 0, 255), (self.x, self.y, self.width, self.height))
+        
+    
+
+
+p1 = player (1280/2, 660, 40)    
 
 while running:
-    # poll for events
-    # pygame.QUIT event means the user clicked X to close your window
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
         if event.type == pygame.KEYDOWN and event.key == pygame.K_SPACE: #putting the space input as a KEYDOWN event instead of a get_pressed allows it to execute only once per press
-            pass
-
-    # fill the screen with a color to wipe away anything from last frame
+            p1_bullets.append(playerbullet(p1.x, p1.y, 5, 2, 5))
+            
     screen.fill("black")
+
+        #this for loop makes the bullets move upwards and check for collisions
+    for i in p1_bullets:
+        i.draw(screen)
     
     p1.draw(screen)
 
@@ -39,7 +56,6 @@ while running:
             p1.x += 10
 
 
-    # flip() the display to put your work on screen
     pygame.display.flip()
 
     clock.tick(60)  # limits FPS to 60
