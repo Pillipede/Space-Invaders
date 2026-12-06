@@ -41,11 +41,12 @@ class enemy():
         self.xvel=xvel
         self.yvel=yvel
         self.width=width
+        self.colour=0
         
 
     def draw(self, screen):
         self.hitbox=pygame.Rect(self.x, self.y, self.width, self.width)
-        pygame.draw.rect(screen, (255, 0, 0), self.hitbox)
+        pygame.draw.rect(screen, (255, self.colour, 0), self.hitbox)
         self.x += self.xvel
         if self.x > 1250 or self.x < 30:
             self.xvel*=-1
@@ -54,7 +55,10 @@ class enemy():
 
     def collide(self):
         for i in p1_bullets:
-            pass#if i.
+            #print(self.hitbox, i.hitbox)
+            if pygame.Rect.colliderect(self.hitbox, i.hitbox) == True:
+                self.colour=255
+                
         
     
 
@@ -82,6 +86,7 @@ while running:
     p1.draw(screen)
 
     dummy.draw(screen)
+    dummy.collide()
     
     keys = pygame.key.get_pressed()
     if keys[pygame.K_a] and p1.x > 30:
