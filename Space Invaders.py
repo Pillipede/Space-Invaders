@@ -18,6 +18,7 @@ class player():
     def draw(self, screen):
         #pygame.draw.rect(screen, (0, 255, 0), (self.x, self.y, self.width, self.width))
         screen.blit(self.image, (self.x, self.y))
+
 class playerbullet():
     def __init__(self, x, y, vel, width, height):
         self.x=x
@@ -25,16 +26,42 @@ class playerbullet():
         self.vel=vel
         self.width=width
         self.height=height
+        self.hitbox=0
         #self.(screen) #this could be used later for sound effects
 
     def draw(self, screen):
         pygame.draw.rect(screen, (0, 0, 255), (self.x-(self.width/2), self.y, self.width, self.height))
+        self.hitbox=pygame.Rect(self.x, self.y, self.width, self.height)
         self.y-=self.vel
+
+class enemy():
+    def __init__(self, x, y, xvel, yvel, width):
+        self.x=x
+        self.y=y
+        self.xvel=xvel
+        self.yvel=yvel
+        self.width=width
+        
+
+    def draw(self, screen):
+        self.hitbox=pygame.Rect(self.x, self.y, self.width, self.width)
+        pygame.draw.rect(screen, (255, 0, 0), self.hitbox)
+        self.x += self.xvel
+        if self.x > 1250 or self.x < 30:
+            self.xvel*=-1
+            self.x += self.xvel
+            self.y +=self.yvel
+
+    def collide(self):
+        for i in p1_bullets:
+            pass#if i.
         
     
 
 
-p1 = player (1280/2, 660, 40)    
+p1 = player(1280/2, 660, 40)
+
+dummy = enemy(40, 40, 5, 10, 40)
 
 while running:
     for event in pygame.event.get():
@@ -54,6 +81,8 @@ while running:
     
     p1.draw(screen)
 
+    dummy.draw(screen)
+    
     keys = pygame.key.get_pressed()
     if keys[pygame.K_a] and p1.x > 30:
             p1.x -= 10
