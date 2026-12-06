@@ -13,10 +13,11 @@ class player():
         self.x=x
         self.y=y
         self.width=width
+        self.image=pygame.image.load("turret.png")
 
     def draw(self, screen):
-        pygame.draw.rect(screen, (0, 255, 0), (self.x, self.y, self.width, self.width))
-
+        #pygame.draw.rect(screen, (0, 255, 0), (self.x, self.y, self.width, self.width))
+        screen.blit(self.image, (self.x, self.y))
 class playerbullet():
     def __init__(self, x, y, vel, width, height):
         self.x=x
