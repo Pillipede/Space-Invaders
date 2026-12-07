@@ -14,10 +14,14 @@ class player():
         self.y=y
         self.width=width
         self.image=pygame.image.load("turret.png")
+        self.lives=2
 
     def draw(self, screen):
+        if self.lives == 0:
+            running = False
         #pygame.draw.rect(screen, (0, 255, 0), (self.x, self.y, self.width, self.width))
         screen.blit(self.image, (self.x, self.y))
+        #add the enemy collisions here when the enemy bullet hits
 
 class playerbullet():
     def __init__(self, x, y, vel, width, height):
